@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memories 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffd6e8, #fff0f6);
+      color: #5a2a3a;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 20px 0;
+      color: #c94f7c;
+    }
+
+    /* GALLERY */
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px;
+      justify-content: center;
+    }
+
+    .gallery img {
+      width: calc(20% - 10px); /* 5 per row */
+      height: 350px;
+      object-fit: cover;
+      border-radius: 12px;
+      transition: 0.3s;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    /* TEXT SECTION */
+    .bottom-section {
+      margin: 40px 20px;
+    }
+
+    .bottom-section p {
+      font-size: 1.2rem;
+      color: #c94f7c;
+      margin-bottom: 15px;
+    }
+
+    /* BUTTON */
+    .btn {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ff7aa2, #ff4d88);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(255,77,136,0.3);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .gallery img {
+        width: calc(33.33% - 10px); /* 3 per row */
+      }
+    }
+
+    @media (max-width: 600px) {
+      .gallery img {
+        width: calc(50% - 10px); /* 2 per row */
+      }
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <h1>Our Memories 💕</h1>
+
+  <!-- 📸 GALLERY -->
+
+  <div class="gallery">
+    <img src="first akka.jpeg">
+    <img src="akka with papu.jpeg">
+    <img src="thata with akka.jpeg">
+    <img src="weird expression 2.jpeg">
+    <img src="ganesh and akka 2.jpeg">
+    <img src="akka with appa.jpeg">
+    <img src="weird expression 4.jpeg">
+    <img src="vc with akka.jpeg">
+    <img src="weird expression.jpeg">
+    <img src="ganesh and akka 1.jpeg">
+    <img src="akka with vyshu akka.jpeg">
+    <img src="akka with ganesh 4.jpeg">
+    
+    <img src="akka with appa 2.jpeg">
+    <img src="akka thumbs up.jpeg">
+    <img src="akka praying.jpeg">
+    <img src="akka 1.jpeg">
+    
+  </div>
+
+  <!-- 💌 TEXT + BUTTON -->
+
+  <div class="bottom-section">
+    <p>A little gift for you 💗</p>
+    <button class="btn" onclick="openSurprise()">Open Surprise 🎁</button>
+  </div>
+
+  <script>
+    function openSurprise() {
+      window.location.href = "video.html"; // change if needed
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Harshi 🎀</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to bottom right, #ffd6e7, #ffeaf3);
+    color: white;
+    text-align: center;
+}
+
+/* Login Page */
+#loginPage {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-box {
+    background: rgba(255,255,255,0.2);
+    padding: 30px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+}
+
+input {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    margin-top: 10px;
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    background: white;
+    color: #ff6fa5;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Main Page */
+#mainPage {
+    display: none;
+    padding: 20px;
+}
+
+/* Heading */
+h1 {
+    font-size: 2.5rem;
+}
+
+/* Gallery */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.gallery img {
+    width: 100%;
+    border-radius: 15px;
+}
+
+/* Video */
+video {
+    margin-top: 30px;
+    width: 90%;
+    max-width: 500px;
+    border-radius: 15px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 2rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Login Page -->
+<div id="loginPage">
+    <div class="login-box">
+        <h2>Enter Your DOB 🎀</h2>
+        <input type="text" id="dob" placeholder="DD-MM-YYYY">
+        <br>
+        <button onclick="checkDOB()">Enter</button>
+        <p id="error" style="color: #fff;"></p>
+    </div>
+</div>
+
+<!-- Main Page -->
+<div id="mainPage">
+    <h1>🎉 Happy Birthday Harshi 🎀</h1>
+    <p>You are the most amazing sister ever 💖</p>
+
+    <!-- Gallery -->
+    <div class="gallery">
+        <img src="https://picsum.photos/300?1">
+        <img src="https://picsum.photos/300?2">
+        <img src="https://picsum.photos/300?3">
+        <img src="https://picsum.photos/300?4">
+    </div>
+
+    <h2>💌 A Message for You</h2>
+    <p>
+        Thank you for always being there for me.  
+        You deserve all the happiness in the world 💕
+    </p>
+
+    <h2>🎥 Your Surprise</h2>
+    <video controls>
+        <source src="your-video.mp4" type="video/mp4">
+    </video>
+</div>
+
+<script>
+function checkDOB() {
+    let input = document.getElementById("dob").value;
+    
+    if (input === "23-06-2001") {
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("mainPage").style.display = "block";
+    } else {
+        document.getElementById("error").innerText = "Wrong DOB 💔 Try again!";
+    }
+}
+</script>
+
+</body>
+</html>

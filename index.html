@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Harshi Akka 💗</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Ambient floating hearts -->
+  <div class="hearts" aria-hidden="true"></div>
+
+  <!-- Background music -->
+  <audio id="bgMusic" loop autoplay muted>
+    <source src="Dheema (Instrumental).mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- ══════════════════════ LOGIN SCREEN ══════════════════════ -->
+  <section class="login-screen" id="loginScreen">
+    <div class="login-image">
+      <img src="WhatsApp Image 2026-06-21 at 11.05.01 PM.jpeg" alt="Harshi Akka">
+    </div>
+    <div class="login-box">
+      <h1>For Harshi Akka 💗</h1>
+      <p class="subtitle">A tiny birthday surprise made with love</p>
+      <label for="dob">Enter your Date of Birth</label>
+      <input type="text" id="dob" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" />
+      <button id="loginBtn">Open Surprise 🎁</button>
+      <p id="errorMsg" class="error-msg" role="alert"></p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════ MAIN CONTENT ══════════════════════ -->
+  <main class="hidden" id="mainContent">
+
+    <!-- ── BIRTHDAY HERO (permanent landing section) ── -->
+    <section class="birthday-hero" id="birthdayHero">
+      <!-- celebration particles injected here by JS -->
+      <div class="hero-particles" id="heroParticles"></div>
+
+      <div class="hero-center">
+        <div class="hero-emoji" id="heroCake">🎂</div>
+        <h1 class="hero-title">Happy Birthday<br>Harshi Akka!</h1>
+        <p class="hero-tagline">Wishing you the most magical year yet 💗</p>
+        <a class="scroll-hint" href="#memories" aria-label="Scroll to memories">
+          <span class="scroll-label">Scroll for your surprise ✨</span>
+          <span class="scroll-arrow">↓</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ── Gallery ── -->
+    <section class="gallery-section" id="memories">
+      <h2>Our Beautiful Memories</h2>
+      <p class="section-sub">Little moments, forever in our hearts</p>
+      <div class="gallery">
+        <div class="photo-card"><img src="first akka.jpeg" alt="Memory 1"></div>
+        <div class="photo-card"><img src="akka with papu.jpeg" alt="Memory 2"></div>
+        <div class="photo-card"><img src="thata with akka.jpeg" alt="Memory 3"></div>
+        <div class="photo-card"><img src="weird expression 2.jpeg" alt="Memory 4"></div>
+        <div class="photo-card"><img src="ganesh and akka 2.jpeg" alt="Memory 5"></div>
+        <div class="photo-card"><img src="akka with appa.jpeg" alt="Memory 6"></div>
+        <div class="photo-card"><img src="weird expression 4.jpeg" alt="Memory 7"></div>
+        <div class="photo-card"><img src="vc with akka.jpeg" alt="Memory 8"></div>
+        <div class="photo-card"><img src="weird expression.jpeg" alt="Memory 9"></div>
+        <div class="photo-card"><img src="ganesh and akka 1.jpeg" alt="Memory 10"></div>
+        <div class="photo-card"><img src="akka with vyshu akka.jpeg" alt="Memory 11"></div>
+        <div class="photo-card"><img src="akka with ganesh 4.jpeg" alt="Memory 12"></div>
+        <div class="photo-card"><img src="akka with appa 2.jpeg" alt="Memory 13"></div>
+        <div class="photo-card"><img src="akka thumbs up.jpeg" alt="Memory 14"></div>
+        <div class="photo-card"><img src="akka praying.jpeg" alt="Memory 15"></div>
+        <div class="photo-card"><img src="akka 1.jpeg" alt="Memory 16"></div>
+      </div>
+    </section>
+
+    <!-- ── Message with typewriter ── -->
+    <section class="message-section">
+      <div class="message-box">
+        <h2>A Little Note For You 💌</h2>
+        <p id="typewriterText" class="typewriter-para"></p>
+        <p class="signature" id="signatureText"></p>
+      </div>
+    </section>
+
+    <!-- ── Last Surprise ── -->
+    <section class="video-section">
+      <h2>One Last Surprise 🎬</h2>
+      <p class="video-text">Save the best for last 💗</p>
+      <button id="lastSurpriseBtn" class="btn surprise-btn">
+        💗 Open Last Surprise
+      </button>
+    </section>
+
+  </main>
+
+  <!-- ══════════════════════ VIDEO MODAL ══════════════════════ -->
+  <div class="video-modal hidden" id="videoModal" role="dialog" aria-modal="true" aria-label="Surprise Video">
+    <div class="video-modal-content">
+      <button class="close-video-btn" id="closeVideoBtn" aria-label="Close video">✕</button>
+      <p class="modal-title">Your Last Surprise 🎁</p>
+      <video id="surpriseVideo" controls playsinline>
+        <source src="Video.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Harshi Akka 💗</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #0d0510;
+      color: #fff;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ── Ambient particles ── */
+    .particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      animation: floatUp linear infinite;
+      opacity: 0;
+    }
+
+    @keyframes floatUp {
+      0%   { transform: translateY(100vh) scale(0.5); opacity: 0; }
+      10%  { opacity: 0.6; }
+      90%  { opacity: 0.4; }
+      100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+
+    /* ── Subtle radial glow bg ── */
+    .glow-bg {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 45% at 50% 0%, rgba(201,79,124,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 35% at 80% 80%, rgba(120,60,200,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 10% 70%, rgba(255,100,160,0.08) 0%, transparent 60%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ── Main login container ── */
+    .login-wrapper {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 420px;
+      padding: 32px 20px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+
+    /* ── Eyebrow ── */
+    .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      color: rgba(255,255,255,0.38);
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .eyebrow::before, .eyebrow::after {
+      content: '';
+      display: inline-block;
+      width: 28px;
+      height: 1px;
+      background: rgba(255,255,255,0.22);
+    }
+
+    /* ── Hero title ── */
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.15rem, 4vw, 1.35rem);
+      font-weight: 500;
+      color: rgba(255,255,255,0.55);
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.4rem, 16vw, 5.2rem);
+      font-weight: 700;
+      line-height: 1.0;
+      text-align: center;
+      background: linear-gradient(135deg, #ff9dbe 0%, #ff4d88 35%, #e040a0 60%, #c084fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 40px rgba(255,77,136,0.5));
+      margin-bottom: 8px;
+      animation: namePulse 3s ease-in-out infinite;
+    }
+
+    @keyframes namePulse {
+      0%, 100% { filter: drop-shadow(0 0 30px rgba(255,77,136,0.45)); }
+      50%       { filter: drop-shadow(0 0 56px rgba(255,77,136,0.75)); }
+    }
+
+    .hero-year {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 0.15em;
+      margin-bottom: 6px;
+    }
+
+    .hero-year span { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: rgba(255,77,136,0.5); }
+
+    .hero-sub {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.35);
+      text-align: center;
+      margin-bottom: 34px;
+      letter-spacing: 0.02em;
+    }
+
+    /* ── DOB display ── */
+    .dob-display {
+      width: 100%;
+      max-width: 300px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 14px 20px;
+      text-align: center;
+      margin-bottom: 6px;
+      position: relative;
+    }
+
+    .dob-label {
+      font-size: 0.68rem;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .dob-value {
+      font-size: 1.55rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      color: rgba(255,255,255,0.9);
+      min-height: 1.8em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .dob-value .slot {
+      display: inline-block;
+      min-width: 1ch;
+    }
+
+    .dob-value .sep {
+      color: rgba(255,77,136,0.6);
+    }
+
+    .dob-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.4em;
+      background: #ff4d88;
+      border-radius: 2px;
+      animation: blinkCursor 0.9s step-end infinite;
+      vertical-align: middle;
+    }
+
+    @keyframes blinkCursor { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+    .error-hint {
+      font-size: 0.75rem;
+      color: #ff6b8a;
+      min-height: 1.2em;
+      text-align: center;
+      margin-bottom: 4px;
+      transition: opacity 0.3s;
+      opacity: 0;
+    }
+
+    .error-hint.show { opacity: 1; }
+
+    /* ── Keypad ── */
+    .keypad {
+      width: 100%;
+      max-width: 300px;
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .key {
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #fff;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      transition: transform 0.12s, background 0.15s, box-shadow 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    .key::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 35% 35%, rgba(255,255,255,0.18) 0%, transparent 65%);
+      border-radius: 50%;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .key:hover::before { opacity: 1; }
+
+    .key:hover {
+      background: rgba(255,77,136,0.18);
+      border-color: rgba(255,77,136,0.4);
+      box-shadow: 0 0 18px rgba(255,77,136,0.25);
+      transform: scale(1.06);
+    }
+
+    .key:active {
+      transform: scale(0.93);
+      background: rgba(255,77,136,0.35);
+    }
+
+    /* Ripple */
+    .key .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,77,136,0.45);
+      transform: scale(0);
+      animation: rippleAnim 0.45s linear;
+      pointer-events: none;
+    }
+
+    @keyframes rippleAnim {
+      to { transform: scale(3.5); opacity: 0; }
+    }
+
+    /* Special keys */
+    .key.key-delete {
+      font-size: 1rem;
+      background: rgba(255,255,255,0.05);
+      border-color: rgba(255,255,255,0.08);
+    }
+
+    .key.key-delete:hover {
+      background: rgba(255,100,100,0.18);
+      border-color: rgba(255,100,100,0.35);
+      box-shadow: 0 0 14px rgba(255,100,100,0.2);
+    }
+
+    .key.key-enter {
+      background: linear-gradient(135deg, rgba(255,122,162,0.5), rgba(224,64,122,0.6));
+      border-color: rgba(255,77,136,0.5);
+      box-shadow: 0 4px 18px rgba(255,77,136,0.3);
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+    }
+
+    .key.key-enter:hover {
+      background: linear-gradient(135deg, rgba(255,122,162,0.7), rgba(224,64,122,0.8));
+      box-shadow: 0 6px 24px rgba(255,77,136,0.5);
+      transform: scale(1.07);
+    }
+
+    .key.key-enter:active { transform: scale(0.93); }
+
+    /* Key sub-label */
+    .key-sub {
+      position: absolute;
+      bottom: 16%;
+      font-size: 0.38rem;
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.3);
+      font-weight: 400;
+      text-transform: uppercase;
+    }
+
+    /* ── shake animation ── */
+    .shake {
+      animation: shakeBox 0.42s ease;
+    }
+
+    @keyframes shakeBox {
+      0%,100% { transform: translateX(0); }
+      20%      { transform: translateX(-8px); }
+      40%      { transform: translateX(8px); }
+      60%      { transform: translateX(-5px); }
+      80%      { transform: translateX(5px); }
+    }
+
+    /* ── Confetti / celebration (reuse from original) ── */
+    .confetti-piece {
+      position: fixed; top: -30px; z-index: 500;
+      pointer-events: none;
+      animation: fallSpin linear forwards;
+    }
+
+    @keyframes fallSpin {
+      0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+      80%  { opacity: 1; }
+      100% { transform: translateY(110vh) rotate(540deg); opacity: 0; }
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 400px) {
+      .hero-name { font-size: clamp(2.8rem, 18vw, 4rem); }
+      .keypad { max-width: 270px; gap: 8px; }
+      .dob-value { font-size: 1.3rem; }
+    }
+
+    @media (max-height: 700px) {
+      .login-wrapper { padding: 20px 20px 28px; gap: 0; }
+      .hero-name { font-size: clamp(2.4rem, 12vw, 3.5rem); }
+      .hero-sub { margin-bottom: 22px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="glow-bg" aria-hidden="true"></div>
+  <div class="particles" id="particles" aria-hidden="true"></div>
+
+  <div class="login-wrapper">
+    <div class="eyebrow">A birthday made just for you</div>
+
+    <p class="hero-title">Happy Birthday,</p>
+    <h1 class="hero-name" id="heroName">Akka</h1>
+
+    <div class="hero-year">
+      <span></span>
+      2026
+      <span></span>
+    </div>
+
+    <p class="hero-sub">Today is all about celebrating someone truly special 🤍</p>
+
+    <div class="dob-display" id="dobDisplay">
+      <div class="dob-label">Enter your date of birth</div>
+      <div class="dob-value" id="dobValue" aria-live="polite">
+        <span id="dobRendered">——  ——  ————</span>
+        <span class="dob-cursor" id="dobCursor"></span>
+      </div>
+    </div>
+
+    <p class="error-hint" id="errorHint" role="alert">Oops! That's not right 💔 Try again</p>
+
+    <div class="keypad" role="group" aria-label="Numeric keypad">
+      <button class="key" data-digit="1" aria-label="1">1<span class="key-sub"></span></button>
+      <button class="key" data-digit="2" aria-label="2">2<span class="key-sub">abc</span></button>
+      <button class="key" data-digit="3" aria-label="3">3<span class="key-sub">def</span></button>
+      <button class="key" data-digit="4" aria-label="4">4<span class="key-sub">ghi</span></button>
+      <button class="key" data-digit="5" aria-label="5">5<span class="key-sub">jkl</span></button>
+      <button class="key" data-digit="6" aria-label="6">6<span class="key-sub">mno</span></button>
+      <button class="key" data-digit="7" aria-label="7">7<span class="key-sub">pqrs</span></button>
+      <button class="key" data-digit="8" aria-label="8">8<span class="key-sub">tuv</span></button>
+      <button class="key" data-digit="9" aria-label="9">9<span class="key-sub">wxyz</span></button>
+      <button class="key key-delete" id="keyDelete" aria-label="Delete">⌫</button>
+      <button class="key" data-digit="0" aria-label="0">0</button>
+      <button class="key key-enter" id="keyEnter" aria-label="Open surprise">Open ✨</button>
+    </div>
+  </div>
+
+  <script>
+    /* ── Particles ── */
+    (function spawnParticles() {
+      const container = document.getElementById('particles');
+      const colors = ['#ff4d88','#c084fc','#ff9dbe','#ffd6e7','#f9a8d4'];
+      for (let i = 0; i < 26; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const size = 2 + Math.random() * 4;
+        p.style.cssText = `
+          width:${size}px; height:${size}px;
+          background:${colors[Math.floor(Math.random()*colors.length)]};
+          left:${Math.random()*100}vw;
+          animation-duration:${8+Math.random()*12}s;
+          animation-delay:${Math.random()*10}s;
+        `;
+        container.appendChild(p);
+      }
+    })();
+
+    /* ── Keypad Logic ── */
+    const CORRECT = '23062001';
+    let digits = '';
+
+    const dobRendered = document.getElementById('dobRendered');
+    const errorHint   = document.getElementById('errorHint');
+    const dobDisplay  = document.getElementById('dobDisplay');
+    const heroName    = document.getElementById('heroName');
+
+    function renderDob() {
+      const d = digits.padEnd(8, '');
+      const dd   = d.slice(0,2) || '——';
+      const mm   = d.slice(2,4) || '——';
+      const yyyy = d.slice(4,8) || '————';
+
+      const fmt = (str, target) => {
+        let out = '';
+        for (let i = 0; i < target; i++) {
+          out += (str[i] && str[i] !== '—') ? `<span class="slot">${str[i]}</span>` : `<span class="slot" style="color:rgba(255,255,255,0.2)">—</span>`;
+        }
+        return out;
+      };
+
+      dobRendered.innerHTML =
+        fmt(digits.slice(0,2), 2) +
+        `<span class="sep"> - </span>` +
+        fmt(digits.slice(2,4), 2) +
+        `<span class="sep"> - </span>` +
+        fmt(digits.slice(4,8), 4);
+    }
+
+    function addDigit(d) {
+      if (digits.length >= 8) return;
+      digits += d;
+      renderDob();
+      errorHint.classList.remove('show');
+    }
+
+    function deleteDigit() {
+      if (!digits.length) return;
+      digits = digits.slice(0,-1);
+      renderDob();
+      errorHint.classList.remove('show');
+    }
+
+    function tryEnter() {
+      if (digits.length < 8) {
+        shake();
+        errorHint.textContent = 'Enter all 8 digits 🎀';
+        errorHint.classList.add('show');
+        return;
+      }
+      if (digits === CORRECT) {
+        celebrate();
+        /* After celebration, redirect or show main content */
+        setTimeout(() => {
+          /* Replace with: window.location.href = 'index.html'; or trigger your existing flow */
+          heroName.textContent = 'Harshi Akka! 🎂';
+          errorHint.style.color = '#7df898';
+          errorHint.textContent = 'Welcome! Loading your surprise… 💗';
+          errorHint.classList.add('show');
+        }, 400);
+      } else {
+        shake();
+        digits = '';
+        renderDob();
+        errorHint.textContent = "Oops! That's not right 💔 Try again";
+        errorHint.classList.add('show');
+      }
+    }
+
+    function shake() {
+      dobDisplay.classList.remove('shake');
+      void dobDisplay.offsetWidth;
+      dobDisplay.classList.add('shake');
+      setTimeout(() => dobDisplay.classList.remove('shake'), 500);
+    }
+
+    /* Ripple effect */
+    function addRipple(btn, e) {
+      const r = document.createElement('span');
+      r.className = 'ripple';
+      const rect = btn.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      r.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX-rect.left-size/2}px;top:${e.clientY-rect.top-size/2}px`;
+      btn.appendChild(r);
+      r.addEventListener('animationend', () => r.remove());
+    }
+
+    /* Wire digit keys */
+    document.querySelectorAll('.key[data-digit]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        addRipple(btn, e);
+        addDigit(btn.dataset.digit);
+      });
+    });
+
+    document.getElementById('keyDelete').addEventListener('click', e => {
+      addRipple(document.getElementById('keyDelete'), e);
+      deleteDigit();
+    });
+
+    document.getElementById('keyEnter').addEventListener('click', e => {
+      addRipple(document.getElementById('keyEnter'), e);
+      tryEnter();
+    });
+
+    /* Physical keyboard support */
+    document.addEventListener('keydown', e => {
+      if (e.key >= '0' && e.key <= '9') addDigit(e.key);
+      else if (e.key === 'Backspace') deleteDigit();
+      else if (e.key === 'Enter') tryEnter();
+    });
+
+    /* Confetti */
+    function celebrate() {
+      const emojis = ['🎉','🎊','💗','✨','🩷','⭐','🌸','🎈'];
+      for (let i = 0; i < 60; i++) {
+        setTimeout(() => {
+          const el = document.createElement('div');
+          el.className = 'confetti-piece';
+          el.innerText = emojis[Math.floor(Math.random()*emojis.length)];
+          el.style.left = Math.random()*100+'vw';
+          el.style.fontSize = (14+Math.random()*18)+'px';
+          el.style.animationDuration = (2+Math.random()*2.5)+'s';
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 5000);
+        }, i*55);
+      }
+    }
+
+    renderDob();
+  </script>
+</body>
+</html>
